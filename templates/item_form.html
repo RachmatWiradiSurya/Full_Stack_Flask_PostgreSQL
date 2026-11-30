@@ -1,0 +1,41 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Data</title>
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css')}}" rel="stylesheet">
+    <style>
+        body{background:#f4f6fb;color:#172033}.navbar{background:#111827}.brand{font-weight:800;letter-spacing:.3px}
+        .card{border:0;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.07)}
+        .btn-primary{background:#5b5ce2;border-color:#5b5ce2}.btn-primary:hover{background:#4849c8}
+        .hero{background:linear-gradient(120deg,#20245c,#5b5ce2);color:white;border-radius:22px}
+        .thumb{height:150px;width:100%;object-fit:cover;border-radius:12px}
+    </style>
+</head>
+<body>
+    <main class="container pb-5">
+        <a class="text-decoration-none mb-3" href="{{ url_for('views') }}">← Kembali ke Views Data</a>
+        <h2 class="fw-bold">{{ 'Edit Data' if item else 'Tambah Data Baru' }}</h2>
+        <form method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label class="form-label">Judul</label>
+                <input class="form-control" name="title" maxlength="160" value="{{ item.title if item else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Deskripsi</label>
+                <textarea class="form-control" name="description" rows="4">{{ item.description if item else '' }}</textarea>
+            </div>
+            <div class="mb-3"><label class="form-label">Upload gambar</label>
+                <input class="form-control" type="file" name="image" accept=".png,.jpg,.jpeg,.gif,.webp">{% if item and item.image_name %}<small class="text-secondary">Gambar saat ini tersimpan. Pilih file baru jika ingin menggantinya.</small>{% endif %}
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Upload dokumen</label>
+                <input class="form-control" type="file" name="attachment" accept=".pdf,.txt,.csv,.doc,.docx,.xls,.xlsx,.zip">{% if item and item.file_name %}<small class="text-secondary">Lampiran saat ini tersimpan. Pilih file baru jika ingin menggantinya.</small>{% endif %}
+            </div>
+            <button class="btn btn-primary px-4">{{ 'Simpan Perubahan' if item else 'Simpan Data' }}</button>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js')}}"></script>
+</body>
+</html>

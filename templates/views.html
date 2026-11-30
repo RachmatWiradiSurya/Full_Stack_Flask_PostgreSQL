@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Overview — Orbit Workspace</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap 5 -->
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css')}}" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+     <link href="{{ url_for('static', filename='css/bootstrap-icons.min.css')}}" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="static/assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ==============================
+         SIDEBAR
+    =============================== -->
+    <aside class="orbit-sidebar">
+
+        <!-- Brand -->
+        <a class="brand" href="index.html">
+            <span class="brandmark">
+                <i class="bi bi-orbit"></i>
+            </span>
+            orbit<span style="color: #918bff;">.</span>
+        </a>
+
+        <!-- Navigation -->
+        <div class="navcap">WORKSPACE</div>
+
+        <nav class="orbit-nav">
+
+            <a class="nav-link active" href="{{ url_for('dashboard') }}">
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+            </a>
+
+            <a class="nav-link" href="projects.html">
+                <i class="bi bi-kanban"></i>
+                Projects
+            </a>
+
+            <a class="nav-link" href="tasks.html">
+                <i class="bi bi-check2-square"></i>
+                My tasks
+            </a>
+
+            <a class="nav-link" href="team.html">
+                <i class="bi bi-people"></i>
+                Team
+            </a>
+
+            <a class="nav-link" href="settings.html">
+                <i class="bi bi-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+
+            <!-- Plan Information -->
+            <div class="plan">
+
+                <b class="text-white" style="font-size: 11px;">
+                    Pro workspace
+                </b>
+
+                <p class="muted mt-2 mb-2" style="font-size: 9px;">
+                    Your team is using 72% of storage
+                </p>
+
+                <div class="progress">
+                    <div
+                        class="progress-bar"
+                        style="width: 72%;"
+                    ></div>
+                </div>
+
+                <a
+                    href="#"
+                    class="small d-block mt-3"
+                    style="color: #aaa5ff;"
+                >
+                    Manage plan ↗
+                </a>
+
+            </div>
+
+            <!-- User Profile -->
+            <div class="d-flex align-items-center gap-2 px-2">
+
+                <div class="avatar">JD</div>
+
+                <div>
+                    <b class="text-white" style="font-size: 11px;">
+                        Jordan Davis
+                    </b>
+
+                    <div class="muted" style="font-size: 9px;">
+                        Admin
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==============================
+         MAIN CONTENT
+    =============================== -->
+    <main class="orbit-main">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endfor %}{% endwith %}
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button
+                    class="btn btn-light mobile-menu"
+                    data-sidebar-toggle
+                >
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <!-- Search -->
+                <div class="search">
+
+                    <i class="bi bi-search me-2"></i>
+
+                    <input
+                        type="search"
+                        data-global-search
+                        placeholder="Search anything..."
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- Topbar Actions -->
+            <div class="d-flex align-items-center gap-3">
+
+                <i class="bi bi-bell"></i>
+
+                <div class="avatar">JD</div>
+
+                <span class="small fw-semibold">
+                    Jordan Davis
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==============================
+             DASHBOARD CONTENT
+        =============================== -->
+        <div class="content">
+
+            <!-- Page Heading -->
+            <section class="heading">
+
+                <div>
+
+                    <div class="eyebrow">
+                        WEDNESDAY, NOVEMBER 19, 2026
+                    </div>
+
+                    <h1 class="title">
+                        Good morning, Jordan 👋
+                    </h1>
+
+                    <p class="subtitle">
+                        Here's what's happening across your workspace today.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==============================
+                 STATISTICS CARDS
+            =============================== -->
+            <section class="row g-3 mb-4">
+
+                <!-- Total Projects -->
+                <div class="col-6 col-xl-3">
+
+                    <div class="cardx h-100">
+
+                        <div class="d-flex justify-content-between">
+                            <span class="metric-label">
+                                Total projects
+                            </span>
+
+                            <span class="metric-icon">
+                                <i class="bi bi-kanban"></i>
+                            </span>
+                        </div>
+
+                        <div class="metric-value">{{ items|length }} item</div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==============================
+                 ACTIVE PROJECTS TABLE
+            =============================== -->
+            <section class="cardx">
+
+                <div class="d-flex justify-content-between mb-3">
+
+                    <div>
+
+                        <h5 class="section-title">
+                            Data Views
+                        </h5>
+
+                        <div class="section-note">
+                            A look data saved and data manipulation
+                        </div>
+
+                    </div>
+
+                    <a
+                        href="{{ url_for('create_item') }}"
+                        class="btn btn-primary btn-sm"
+                    >
+                        + ADD DATA
+                    </a>
+
+                </div>
+
+
+                <div class="table-responsive">
+                    <!-- Data List -->
+                    {% if items %}
+                        <table class="table">
+
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Title</th>
+                                    <th>Deskription</th>
+                                    <th>File</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                {% for item in items %}
+                                    <!-- Website Redesign -->
+                                    <tr data-searchable>
+
+                                        <td><img src="{{ url_for('uploaded_file', filename=item.image_name) }}" alt="Gambar {{ item.title }}"></td>
+
+                                        <td>{{ item.title }}</td>
+
+                                        <td>{{ item.description or 'Tidak ada deskripsi.' }}</td>
+
+                                        <td><a href="{{ url_for('uploaded_file', filename=item.file_name) }}">Download File</a></td>
+
+                                        <td>
+                                            <a href="{{ url_for('edit_item', item_id=item.id) }}" class="btn btn-outline-primary">Edit</a>
+                                            <form action="{{ url_for('delete_item', item_id=item.id) }}" method="post" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button class="btn btn-outline-danger">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    {% else %}
+                    {% endif %}
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <!-- Bootstrap Bundle -->
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js')}}"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="assets/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css')}}" rel="stylesheet">
+    <style>
+        body{background:#f4f6fb;color:#172033}.navbar{background:#111827}.brand{font-weight:800;letter-spacing:.3px}
+        .card{border:0;border-radius:18px;box-shadow:0 8px 28px rgba(15,23,42,.07)}
+        .btn-primary{background:#5b5ce2;border-color:#5b5ce2}.btn-primary:hover{background:#4849c8}
+        .hero{background:linear-gradient(120deg,#20245c,#5b5ce2);color:white;border-radius:22px}
+        .thumb{height:150px;width:100%;object-fit:cover;border-radius:12px}
+    </style>
+</head>
+<body>
+    <main class="container pb-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endfor %}{% endwith %}
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-6 col-lg-5">
+                <div class="card p-4 p-md-5">
+
+                    <h2 class="fw-bold mb-1">
+                        Selamat datang
+                    </h2>
+
+                    <p class="text-secondary mb-4">
+                        Login ke akun FlaskVault.
+                    </p>
+
+                    <form method="post">
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Email
+                            </label>
+                            <input
+                                class="form-control"
+                                type="email"
+                                name="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Password
+                            </label>
+                            <input
+                                class="form-control"
+                                type="password"
+                                name="password"
+                                required
+                            >
+                        </div>
+
+                        <button class="btn btn-primary w-100 py-2">
+                            Login
+                        </button>
+                    </form>
+
+                    <p class="text-center mt-4 mb-0">
+                        Belum punya akun?
+                        <a href="{{ url_for('register') }}">Daftar</a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js')}}"></script>
+</body>
+</html>
